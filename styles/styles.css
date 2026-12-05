@@ -24,21 +24,40 @@ body {
     font-family: 'ElmsSans';
 }
 
+a{
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+button{
+  padding: 5px 10px;
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  font-family: 'ElmsSans';
+  font-weight: bold;
+  font-size: 20px;
+  border-style: none;
+  border-radius: 8px;
+}
+
+button:hover{
+  background-color: var(--text-color);
+  color: var(--accent-color);
+}
+
 .navigation-bar{
     position: fixed;
     background-color: var(--secondary-color);
     width: 100%;
     height: fit-content;
     display: flex;
-    overflow: hidden;
     top: 0;
     left: 0;
 }
 
-.navigation-bar a{
+.navbutton{
     background-color: var(--secondary-color);
     color: var(--text-color);
-    text-decoration: none;
     padding: 10px;
     float: left;
 }
@@ -50,27 +69,21 @@ body {
 
 .page-content{
     color: var(--text-color);
+    display: flex;
+    flex-direction: column;
 }
 
-.ppbutton{
-    background-color: var(--secondary-color);
-}
+.ppbutton{background-color: var(--secondary-color);}
 
 .ppbutton a{
-    text-decoration: none;
-    color: var(--text-color);
     font-size: large;
     display: block;
     padding: 10px;
 }
 
-.ppbutton:hover{
-    background-color: var(--text-color);
-}
+.ppbutton:hover{background-color: var(--text-color);}
 
-.ppbutton:hover a{
-    color: var(--secondary-color);
-}
+.ppbutton:hover a{color: var(--secondary-color);}
 /*--Intro--*/
 #intro{
     display: flex;
@@ -99,72 +112,226 @@ body {
     flex-direction: row;
 }
 
-.mylinksSH div{
+.introlink{
     margin: 2px 4px 2px 4px;
     padding: 2px;
 }
 
-.mylinksSH a{
-    text-decoration: none;
-    color: var(--text-color);
-}
-
-.mylinksSH a img{
+.introlink img{
     width: 20px;
     height: 20px;
     vertical-align: middle;
 }
 
-#itchio{
-    background-color: #fa5c5c;
-}
-
-#itchio:hover{
+.introlink:hover{
     outline: 2px dashed white;
 }
 
-#github{
-    background-color: black;
+#itchio{background-color: #fa5c5c;}
+#github{background-color: black;}
+#codeberg{background-color: #2185d0;}
+#linkedin{background-color: #0a66c2;}
+
+/*--projects page--*/
+.project_listing{
+  background-color: var(--fade-color);
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  border-radius: 20px;
 }
 
-#github:hover{
-    outline: 2px dashed white;
-
+.project-body > * {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
-#codeberg{
-    background-color: #2185d0;
+.project-body{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
 }
 
-#codeberg:hover{
-    outline: 2px dashed white;
-
+.project_listing img{
+  margin: 5px 10px 5px 5px;
+  width: 22vh;
+  height: 22vh;
+  flex-shrink: 0;
+  border-radius: 15px;
+  object-fit: cover;
 }
 
-/*#2185d0*/
-
-/*--Game page--*/
-.game_listing{
-    display: flex;
-    flex-direction: row;
-    background-color: var(--fade-color);
-    border-radius: 20px;
+.description{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    -webkit-line-clamp: 3; /* Show up to 3 lines */
+    overflow: hidden;
 }
 
-.game_listing img{
-    margin: 5px 10px 5px 5px;
-    width: 200px;
-    height: 200px;
-    border-radius: 15px;
+.project_listing:hover{
+    background-color: rgba(255, 255, 255, 0.3);
 }
 
-.game-links{
-    background-color: var(--secondary-color);
-    width: 250px;
-    border-radius: 20px;
-    margin: 5px;
+.tagbar{
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
+@media (orientation: portrait) {
+  .project_listing {
+    gap: 12px;
+  }
+
+  .project_listing img {
+    width: 25vw;
+    height: 25vw;
+  }
+}
+
+.projectTag{
+    background-color: var(--accent-color);
+    border-radius: 25px;
+    border: 2px;
+    border-style:solid;
+    border-color: var(--secondary-color);
+    padding: 5px 10px;
+    display: inline-block;
+    margin: 0;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Style the dropdown button */
+.dropbtn {
+  background-color:var(--secondary-color);
+  color: white;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--default-font);
+  padding: 10px;
+  border-radius: 0;
+}
+
+/* Hide the dropdown content by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: var(--text-color);
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+/* Style the links inside the dropdown */
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  display: block;
+}
+
+/* Change link color on hover */
+.dropdown-content a:hover { background-color: #f1f1f1; }
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content { display: block; }
+
+/* Change button color when dropdown is shown */
+.dropdown:hover .dropbtn {
+    background-color:var(--text-color);
+    color: var(--secondary-color);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.sheet-content {
+  background:var(--dominant-color);
+  padding: 24px;
+  border-radius: 8px;
+  min-width: 300px;
+  max-width: 70vw;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 2px solid var(--secondary-color);
+}
+
+.projectlinkholder{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.projectlink{
+  display: flex;
+  flex-direction: row;
+  height: fit-content;
+  width: fit-content;
+  margin-bottom: 5px;
+  gap: 10px;
+}
+
+.projectlink p{
+  margin: 0;
+  white-space: nowrap;
+}
+
+.crazygames_link img{
+  height: 50px;
+  display: block;
+}
+
+.codeberg_link{
+  padding: 5px;
+  background-color: #2185d0;
+  border-radius: 8px;
+}
+.codeberg_link img{
+  height: 25px;
+}
+
+.itchiio_link{
+  padding: 5px;
+  background-color: #fa5c5c;
+  border-radius: 8px;
+}
+
+.itchiio_link img{
+  height: 25px;
+}
+
+.privacypolicy_link{
+  padding: 5px;
+  background-color: var(--fade-color);
+  border-radius: 8px;
+}
+
+.projectlink:hover{
+  outline: 2px solid white;
+  border-radius: 8px;
+}
 
 @font-face {
     font-family: 'ElmsSans';
