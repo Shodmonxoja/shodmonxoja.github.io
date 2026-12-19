@@ -342,3 +342,38 @@ button:hover{
     font-style: normal;
 
 }
+
+/*News feed*/
+#news_section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  height:fit-content;
+  margin-top: 20px;
+}
+
+#news_section article {
+  width: fit-content;
+  height: fit-content;
+  padding: 15px;
+  background-color: var(--fade-color);
+  border-radius: 30px;
+}
+
+#news_section article img {
+  border-radius: 15px;
+  width: 40vw;
+  height: auto;
+}
+
+#news_section article a{
+  color: powderblue;
+}
+
+#news_section article p{
+  white-space: normal;
+  width: 40vw;
+}
